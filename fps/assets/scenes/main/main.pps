@@ -4,10 +4,12 @@
       "type": "TemporalAntiAliasingPostProcess",
       "enabled": true,
       "jitterSamples": 8,
+      "filterSize": 0.6,
       "feedbackMin": 0.88,
       "feedbackMax": 0.97,
       "motionRejection": 12,
-      "varianceClipGamma": 2
+      "varianceClipGamma": 2,
+      "sharpness": 0.5
     },
     {
       "type": "ExposurePostProcess",
@@ -117,12 +119,12 @@
     },
     {
       "type": "MotionBlurPostProcess",
-      "enabled": false,
+      "enabled": true,
       "mode": "camera-and-objects",
-      "shutterAngle": 180,
+      "shutterAngle": 100,
       "maxBlur": 1,
-      "sampleCount": 32,
-      "objectStrength": 2,
+      "sampleCount": 16,
+      "objectStrength": 1,
       "smear": "trailing",
       "debugView": "off"
     },
@@ -138,6 +140,7 @@
       "iterations": 4,
       "activationDistance": 0.5,
       "activationFalloff": 0.5,
+      "activationReleaseSpeed": 0.08,
       "bokehRadius": 0.015,
       "bokehSamples": 8
     },
@@ -215,6 +218,21 @@
       "dropletSize": 1,
       "areaRadius": 30,
       "debugView": "off"
+    },
+    {
+      "type": "VolumetricLightPostProcess",
+      "enabled": true,
+      "quality": "medium",
+      "density": 0.01,
+      "scattering": 1,
+      "extinction": 0.2,
+      "anisotropy": 0.5,
+      "ambient": 0,
+      "distance": 100,
+      "heightFalloff": 0.2,
+      "baseHeight": 0,
+      "skyAmount": 0.25,
+      "temporalBlend": 0.9
     },
     {
       "type": "TonemappingPostProcess",

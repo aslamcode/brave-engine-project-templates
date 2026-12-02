@@ -170,6 +170,9 @@
       }
     ]
   },
+  "colorPalette": {
+    "colors": []
+  },
   "language": {},
   "input": {
     "actions": [
