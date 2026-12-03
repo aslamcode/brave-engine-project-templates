@@ -20,7 +20,7 @@ export declare class FootstepSurface extends ScriptComponent {
     walk?: Entity;
     run?: Entity;
     private materials;
-    protected get surfaceOptions(): any;
+    protected get surfaceOptions(): readonly import("@brave/core").ISurfaceOption[];
     protected get materialOptions(): {
         value: string;
         description: string;

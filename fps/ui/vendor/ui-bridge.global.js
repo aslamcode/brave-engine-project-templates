@@ -769,6 +769,11 @@ var BraveUiBridge = (() => {
       this.connect();
       this.host.cancelRebind().catch(() => void 0);
     }
+    /** Removes the control at one place, without waiting for anything. The place stays empty until another control is given to it or the controls are reset. */
+    clearBinding(place) {
+      this.connect();
+      this.host.clearBinding(place).catch(() => void 0);
+    }
     /** Back to the project's controls: one action (and one family of it), or everything. */
     resetBindings(action, family) {
       this.connect();

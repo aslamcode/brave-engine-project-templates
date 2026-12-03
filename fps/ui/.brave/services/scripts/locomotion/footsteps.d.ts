@@ -45,7 +45,7 @@ export declare class Footsteps extends ScriptComponent {
         value: string;
         description: string;
     }[];
-    protected get surfaceOptions(): any;
+    protected get surfaceOptions(): readonly import("@brave/core").ISurfaceOption[];
     private body?;
     private bank?;
     private landListener?;

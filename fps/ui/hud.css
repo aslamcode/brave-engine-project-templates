@@ -279,6 +279,10 @@ body.-journal > :not(.journal) { visibility: hidden; }
 .controls__group:first-child { margin-top: 0; }
 .controls__row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; min-height: 34px; font-size: 14px; }
 .controls__slots { display: flex; gap: 6px; }
+.controls__place { position: relative; display: inline-flex; }
+.controls__clear { position: absolute; top: -7px; right: -7px; display: grid; place-items: center; width: 16px; height: 16px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: #1c1f24; color: var(--ink); font-size: 12px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity 0.12s ease-out; }
+.controls__place:hover .controls__clear, .controls__clear:focus-visible { opacity: 1; }
+.controls__clear:hover { border-color: var(--accent); color: var(--accent); }
 .controls__part { display: grid; justify-items: center; gap: 3px; }
 .controls__part-name { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(244, 246, 248, 0.45); }
 .controls__row.-compass { padding: 4px 0; }

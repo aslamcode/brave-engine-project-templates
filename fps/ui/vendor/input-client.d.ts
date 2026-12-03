@@ -46,17 +46,25 @@ export interface IInputSnapshot {
     rebinding: boolean;
     actions: IInputActionView[];
 }
-/** Where to put a new control: the n-th place of a family of an action, or one part of a compass in it. */
-export interface IRebindRequest {
+/** One place for a control: the n-th place of a family of an action, or one part of a compass in it. */
+export interface IBindingPlace {
     action: string;
     family: InputFamily;
     slot: number;
     /** `up`, `down`, `left`, `right` of a compass, `negative`, `positive` of a pair. */
     part?: string;
+}
+/** Where to put a new control, and how the wait for it behaves. */
+export interface IRebindRequest extends IBindingPlace {
     /** What to do when the control is already on something else. Default `swap`: the other place gets what this one had. */
     policy?: 'swap' | 'unbind' | 'refuse' | 'allow';
     /** Controls that end the wait without binding (default Esc). */
     cancel?: {
+        kind: 'key';
+        code: string;
+    }[];
+    /** Keys that remove what is there instead of being bound (default none), such as Delete and Backspace. */
+    clear?: {
         kind: 'key';
         code: string;
     }[];
@@ -67,8 +75,8 @@ export interface IRebindRequest {
     mouse?: boolean;
 }
 export interface IRebindResult {
-    /** `bound`, `cancelled` (Esc, or another request), or `refused` (the control was on something else and the policy said no). */
-    status: 'bound' | 'cancelled' | 'refused';
+    /** `bound`, `cleared` (a clearing key was pressed), `cancelled` (Esc, or another request), or `refused` (the control was on something else and the policy said no). */
+    status: 'bound' | 'cleared' | 'cancelled' | 'refused';
     /** What was pressed. */
     binding?: unknown;
     change?: {
@@ -131,6 +139,8 @@ declare class InputActions {
     rebind(request: IRebindRequest): Promise<IRebindResult>;
     /** Ends a rebinding that is waiting, as cancelled. */
     cancelRebind(): void;
+    /** Removes the control at one place, without waiting for anything. The place stays empty until another control is given to it or the controls are reset. */
+    clearBinding(place: IBindingPlace): void;
     /** Back to the project's controls: one action (and one family of it), or everything. */
     resetBindings(action?: string, family?: InputFamily): void;
     private connect;

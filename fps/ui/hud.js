@@ -580,6 +580,21 @@ var controlsScreen = (function () {
   var menu = el('menu'), list = el('controlsList'), note = el('controlsNote'), hint = el('controlsHint'), catcher = el('controlsCatcher');
   var tabs = [el('controlsTabKeyboard'), el('controlsTabGamepad')];
   var family = 'keyboardMouse', waiting = null, noteTimer = 0;
+  // The keys that remove what a place has while it waits, and the actions that never lose their last control (without it the pause menu, and so this screen, could not be opened again).
+  var CLEAR_KEYS = [{ kind: 'key', code: 'Delete' }, { kind: 'key', code: 'Backspace' }];
+  var KEPT = ['pause'];
+
+  // How many places of an action have a control in a family.
+  function filled(view, device) {
+    return ((view && view.slots[device]) || []).filter(function (slot) { return !!slot.label; }).length;
+  }
+
+  // Whether what is at a place may be removed. A place with nothing in it loses nothing.
+  function removable(view, device, index) {
+    if (!view || KEPT.indexOf(view.name) < 0) return true;
+    var slot = (view.slots[device] || [])[index];
+    return !(slot && slot.label) || filled(view, device) > 1;
+  }
 
   // The wait is what the catcher is for: it takes the clicks only while one is under way.
   function setWaiting(wait) {
@@ -633,7 +648,24 @@ var controlsScreen = (function () {
       button.textContent = '–';
     }
     button.addEventListener('click', function () { start({ action: view.name, family: family, slot: index, part: part }, label); });
-    return button;
+    if (!label || isWaiting(view.name, index, part) || !removable(view, family, index)) return button;
+
+    // A control that is there has a small cross on it that removes it.
+    var place = make('span', 'controls__place');
+    var cross = make('button', 'controls__clear', '×');
+    cross.type = 'button';
+    cross.title = say('controls.remove', 'Remove');
+    cross.setAttribute('aria-label', cross.title);
+    cross.addEventListener('click', function () { remove({ action: view.name, family: family, slot: index, part: part }); });
+    place.appendChild(button);
+    place.appendChild(cross);
+    return place;
+  }
+
+  function remove(address) {
+    cancelWait();
+    I.clearBinding(address);
+    tell(say('controls.removed', 'The control was removed.'));
   }
 
   function rowOf(view) {
@@ -685,7 +717,7 @@ var controlsScreen = (function () {
       group.views.forEach(function (view) { list.appendChild(rowOf(view)); });
     });
     list.scrollTop = scroll;
-    hint.textContent = family === 'gamepad' ? say('controls.hintGamepad', 'Click a control, then press the button you want on the pad. Esc or a click elsewhere cancels.') : say('controls.hintKeyboard', 'Click a control, then press the key you want, or turn the wheel. Esc or a click elsewhere cancels.');
+    hint.textContent = family === 'gamepad' ? say('controls.hintGamepad', 'Click a control, then press the button you want on the pad. Delete on the keyboard removes it. Esc or a click elsewhere cancels.') : say('controls.hintKeyboard', 'Click a control, then press the key you want, or turn the wheel. Delete removes it. Esc or a click elsewhere cancels.');
   }
 
   function tell(text) {
@@ -713,8 +745,17 @@ var controlsScreen = (function () {
       if (gaveUp) tell(say('controls.nothingChanged', 'Nothing was changed.'));
       return;
     }
+    if (result.status === 'cleared') { tell(say('controls.removed', 'The control was removed.')); return; }
     if (result.status === 'refused' || (result.change && !result.change.applied)) { tell(say('controls.cannot', 'That control cannot go there.')); return; }
     var conflicts = (result.change && result.change.conflicts) || [];
+    // A swap hands the other place what this one had: taken from a place that had nothing, a kept action would be left with no control at all. It is put back as it was.
+    var emptied = !before && conflicts.filter(function (conflict) { return KEPT.indexOf(conflict.action) >= 0 && address.keptControls[conflict.action] <= 1; })[0];
+    if (emptied) {
+      I.clearBinding(address);
+      I.resetBindings(emptied.action, address.family);
+      tell(say('controls.pauseKept', 'The pause keeps its button: it cannot be given to something else.'));
+      return;
+    }
     if (conflicts.length) explain(address, before, conflicts[0]);
   }
 
@@ -724,7 +765,13 @@ var controlsScreen = (function () {
     setWaiting(mine);
     tell('');
     draw();
-    I.rebind({ action: address.action, family: address.family, slot: address.slot, part: address.part, mouse: false }).then(function (result) {
+    var request = { action: address.action, family: address.family, slot: address.slot, part: address.part, mouse: false };
+    // Delete and Backspace remove the control while it waits; where the last control of a kept action is, they give up instead, so that they are never bound by this screen either way.
+    if (removable(I.viewOf(address.action), address.family, address.slot)) request.clear = CLEAR_KEYS;
+    else request.cancel = [{ kind: 'key', code: 'Escape' }].concat(CLEAR_KEYS);
+    address.keptControls = {};
+    KEPT.forEach(function (name) { address.keptControls[name] = filled(I.viewOf(name), address.family); });
+    I.rebind(request).then(function (result) {
       // Still the newest wait when it ends: the player ended it (Esc). Not the newest: another place was clicked, or the screen changed, and that is not giving up.
       var gaveUp = mine.gaveUp || waiting === mine;
       if (waiting === mine) setWaiting(null);
