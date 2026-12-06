@@ -184,7 +184,7 @@ export class SaveGame {
   }
 
   private whenOf(meta: ISaveMeta): string {
-    return new Date(meta.savedAt).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
+    return new Date(meta.savedAt).toLocaleString(Translate.language || [], { dateStyle: 'short', timeStyle: 'short' });
   }
 
   private infoOf(meta: ISaveMeta): string {
