@@ -1,5 +1,7 @@
 import { AssetSystem, AudioMixerSystem, AudioSystem, BraveEngine, BraveEngineModeEnum, Cursor, Inject, Input, Service, Signal, Translate, UISystem } from '@brave/core';
 import { phrase } from '../scripts/shared/phrase';
+import { MIXER_VOICE, mixerChannelId } from '../scripts/shared/sound';
+import type { GameFlow } from './game-flow.service';
 import { Hud } from './hud.service';
 import { Inventory } from './inventory.service';
 import { PauseMenu } from './pause-menu.service';
@@ -79,7 +81,7 @@ const NEWEST_FIRST = ['objectives'];
  * audio log. The pointer is let go while it is open and held again when it closes. The game stands still behind it (`pausesGame`; off, it goes on). The menu has a name that only the game cares about
  * (`title`: Journal here, Datapad or Notebook in another game): a `JournalMenu` in the scene sets it.
  *
- * An audio log plays through the mixer's master and not through an Audio Source, so that it goes on playing while the game is paused.
+ * An audio log is a voice: it plays through the mixer's `Voice` channel (the Master when the project's mixer has none) and not through an Audio Source, so that it goes on playing while the game is paused.
  *
  * ```ts
  * @Inject(Journal) journal!: Journal;
@@ -94,6 +96,7 @@ export class Journal {
   @Inject(Hud) hud!: Hud;
   @Inject(Inventory) inventory!: Inventory;
   @Inject(PauseMenu) pauseMenu!: PauseMenu;
+  @Inject('GameFlow') flow!: GameFlow;
 
   /** What the menu is called, on the page and in the messages. */
   title = 'Journal';
@@ -124,6 +127,7 @@ export class Journal {
 
   onStart() {
     this.started = true;
+    this.flow.onSessionReset.on(() => this.reset(), this);
     this.inventory.onChange.on(() => this.changed(), this);
     // The names of the categories are words: said again when the language changes.
     Translate.onChange.on(() => this.changed(), this);
@@ -214,11 +218,21 @@ export class Journal {
   }
   //#endregion Reading
 
+  /** A new game starts, or the game ended and the main menu is back (`GameFlow.onSessionReset`): what the last game found out is gone, and the menu is shut (without asking for the pointer: the main menu has the screen). */
+  reset(): void {
+    this.close(false);
+    this.entries = [];
+    this.category = '';
+    this.selected = '';
+    this.stop();
+    this.changed();
+  }
+
   //#region The menu
   /** Opens the menu, on an entry when one is given. Not while the pause menu is open or when the game is not running. */
   open(entryId?: string): void {
     const mode = BraveEngine.mode;
-    if (this.isOpen || this.pauseMenu.state.open || (mode !== BraveEngineModeEnum.Running && mode !== BraveEngineModeEnum.Paused)) return;
+    if (this.isOpen || !this.flow.isPlaying() || this.pauseMenu.state.open || (mode !== BraveEngineModeEnum.Running && mode !== BraveEngineModeEnum.Paused)) return;
 
     const entry = entryId ? this.entries.find(candidate => candidate.id === entryId) : undefined;
     if (entry) {
@@ -289,7 +303,7 @@ export class Journal {
 
     const node = AudioSystem.context.createBufferSource();
     node.buffer = buffer;
-    node.connect(AudioMixerSystem.masterInput);
+    node.connect(AudioMixerSystem.inputOf(mixerChannelId(MIXER_VOICE)));
     node.onended = () => {
       if (this.source !== node) return;
       this.source = undefined;

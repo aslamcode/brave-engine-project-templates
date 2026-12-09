@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "channels": {
+    "id": "3f6a0c1e-5b7d-4e2a-9c48-1d0b7a6e2f01",
+    "name": "Master",
+    "effects": [],
+    "children": [
+      {
+        "id": "8b2d4f70-6a1c-4d93-b5e8-0c7f3a9d1e22",
+        "name": "Music",
+        "effects": [],
+        "children": []
+      },
+      {
+        "id": "c19e5a34-7d8b-4f06-a2c1-5e4b9d0f3a33",
+        "name": "FX",
+        "effects": [],
+        "children": []
+      },
+      {
+        "id": "e47b1d68-3c9a-4a15-8f2d-7a6c0b5e4d44",
+        "name": "Voice",
+        "effects": [],
+        "children": []
+      }
+    ]
+  },
+  "presets": [
+    {
+      "name": "Default",
+      "channels": {
+        "3f6a0c1e-5b7d-4e2a-9c48-1d0b7a6e2f01": { "gain": 0, "muted": false, "effects": {} },
+        "8b2d4f70-6a1c-4d93-b5e8-0c7f3a9d1e22": { "gain": 0, "muted": false, "effects": {} },
+        "c19e5a34-7d8b-4f06-a2c1-5e4b9d0f3a33": { "gain": 0, "muted": false, "effects": {} },
+        "e47b1d68-3c9a-4a15-8f2d-7a6c0b5e4d44": { "gain": 0, "muted": false, "effects": {} }
+      }
+    }
+  ],
+  "preset": "Default"
+}

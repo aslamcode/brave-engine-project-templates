@@ -1,0 +1,38 @@
+{
+  "sections": [],
+  "licenses": [
+    {
+      "heading": "Animation",
+      "lines": [
+        "Motion capture: The 100STYLE Dataset - Ian Mason (https://www.ianxmason.com/100style/), licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).",
+        "Changes made: cut into loops of one stride, retargeted to the character's skeleton, legs generated to keep the feet planted."
+      ],
+      "rows": [],
+      "note": ""
+    },
+    {
+      "heading": "Sky",
+      "lines": [
+        "Kloofendal 48d Partly Cloudy (Pure Sky), Poly Haven, by Greg Zaal and Jarod Guest, CC0 (https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)."
+      ],
+      "rows": [],
+      "note": ""
+    },
+    {
+      "heading": "Font",
+      "lines": [
+        "Inter by Rasmus Andersson, SIL Open Font License 1.1."
+      ],
+      "rows": [],
+      "note": ""
+    },
+    {
+      "heading": "Engine",
+      "lines": [
+        "Made with the Brave Engine."
+      ],
+      "rows": [],
+      "note": ""
+    }
+  ]
+}

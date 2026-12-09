@@ -1,4 +1,5 @@
-import { Invoke, Service, Signal } from '@brave/core';
+import { Inject, Invoke, Service, Signal } from '@brave/core';
+import type { GameFlow } from './game-flow.service';
 
 /** What the HUD (the web page in `ui/`) shows. Everything in the game that wants something on the screen says it here; the page only reads. */
 export interface IHudState {
@@ -78,7 +79,9 @@ export interface IHudMarker {
 
 @Service()
 export class Hud {
-  state: IHudState = { prompt: '', captionTitle: '', captionBody: '', ammo: 0, magazine: 0, reserve: 0, health: 100, maxHealth: 100, stance: 'relaxed', message: '', items: [], itemsSeconds: 4, notices: [], target: false, crosshair: 'dot', spread: 0, weapons: [], weapon: 0, aiming: false, stamina: 1, staminaShown: false, staminaExhausted: false, staminaResume: 0.3 };
+  @Inject('GameFlow') flow!: GameFlow;
+
+  state: IHudState = freshState();
 
   /** The whole state, a new object each time (the Bridge only sends what is not `===` the last). */
   onChange = new Signal<IHudState>();
@@ -93,6 +96,21 @@ export class Hud {
   private noticeSeq = 0;
   private markersKey = '[]';
   private markersStill = true;
+
+  onStart() {
+    this.flow.onSessionReset.on(() => this.reset(), this);
+  }
+
+  /** A new game starts, or the game ended and the main menu is back (`GameFlow.onSessionReset`): what the last game showed is gone. How long a notice stays (`itemsSeconds`) is the scene's setting and is kept. */
+  reset(): void {
+    if (this.messageTimer !== undefined) Invoke.clearTimeout(this.messageTimer);
+    this.messageTimer = undefined;
+    this.state = freshState(this.state.itemsSeconds);
+    this.markersKey = '[]';
+    this.markersStill = true;
+    this.onMarkers.emit([]);
+    this.changed();
+  }
 
   setPrompt(text: string): void {
     if (this.state.prompt === text) return;
@@ -225,6 +243,10 @@ export class Hud {
   private changed(): void {
     this.onChange.emit({ ...this.state, items: [...this.state.items], notices: [...this.state.notices], weapons: [...this.state.weapons] });
   }
+}
+
+function freshState(itemsSeconds = 4): IHudState {
+  return { prompt: '', captionTitle: '', captionBody: '', ammo: 0, magazine: 0, reserve: 0, health: 100, maxHealth: 100, stance: 'relaxed', message: '', items: [], itemsSeconds, notices: [], target: false, crosshair: 'dot', spread: 0, weapons: [], weapon: 0, aiming: false, stamina: 1, staminaShown: false, staminaExhausted: false, staminaResume: 0.3 };
 }
 
 // How many notices the state keeps: more than the page shows at once, so that the ones that came between two of its readings are all there.

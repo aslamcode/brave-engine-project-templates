@@ -1,4 +1,5 @@
 import { Signal } from '@brave/core';
+import type { GameFlow } from './game-flow.service';
 import { Hud } from './hud.service';
 /** What the player carries of one kind: the id a script asks for, the name the player reads, what the Journal says about it, how many, the most that can be carried (0: no limit) and whether it is left out of the lists. */
 export interface IInventoryEntry {
@@ -38,6 +39,7 @@ export interface IItemDefinition {
  */
 export declare class Inventory {
     hud: Hud;
+    flow: GameFlow;
     /** Something was added or removed: the whole list as it is now. */
     onChange: Signal<IInventoryEntry[]>;
     private readonly entries;
@@ -68,6 +70,7 @@ export declare class Inventory {
     names(): string[];
     /** A copy of what is carried. */
     list(): IInventoryEntry[];
+    onStart(): void;
     /** Empties it (a new game): what the kinds are is kept, and they are given their starting count again. */
     clear(): void;
     onSave(): {

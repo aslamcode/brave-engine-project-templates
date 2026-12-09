@@ -1,6 +1,6 @@
 import { AudioSource, AudioTrack, Entity, Explosion, explosion, ExplosionKindEnum, Float, Invoke, JsonIgnore, PhysicsSystem, Ref, RigidBody, RigidBodyTypeEnum, Saved, Script, ScriptComponent, SpawnSystem, Time, Vector3 } from '@brave/core';
 import { Health } from '../health/health';
-import { playClip } from '../shared/sound';
+import { MIXER_FX, mixerChannelId, playClip } from '../shared/sound';
 
 /**
  * A grenade in the air: on the root of its own prefab (a dynamic Rigid Body with a small Collider, and the model), thrown by a `Throwable`. It bounces where it lands, and when the fuse runs out it
@@ -68,6 +68,8 @@ export class Grenade extends ScriptComponent {
     // A source that is made plays what it has when it is made (nothing yet): the sound is started once it is in the scene, by hand.
     const source = holder.addComponent(AudioSource);
     source.autoPlay = false;
+    // A source made here is not in any scene file, so its Output is chosen here: the blast is an effect.
+    source.output = mixerChannelId(MIXER_FX) ?? source.output;
     scene.add(holder);
     playClip(source, this.blastSound);
     Invoke.setTimeout(() => holder.destroy(), BLAST_SOUND_SECONDS * 1000);

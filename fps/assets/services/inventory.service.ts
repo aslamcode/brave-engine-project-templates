@@ -1,4 +1,5 @@
 import { Inject, Service, Signal } from '@brave/core';
+import type { GameFlow } from './game-flow.service';
 import { Hud } from './hud.service';
 
 /** What the player carries of one kind: the id a script asks for, the name the player reads, what the Journal says about it, how many, the most that can be carried (0: no limit) and whether it is left out of the lists. */
@@ -50,6 +51,7 @@ interface IKind {
 export class Inventory {
 
   @Inject(Hud) hud!: Hud;
+  @Inject('GameFlow') flow!: GameFlow;
 
   /** Something was added or removed: the whole list as it is now. */
   onChange = new Signal<IInventoryEntry[]>();
@@ -163,6 +165,11 @@ export class Inventory {
   /** A copy of what is carried. */
   list(): IInventoryEntry[] {
     return [...this.entries.values()].map(entry => ({ ...entry, name: this.nameOf(entry.id), description: this.descriptionOf(entry.id), limit: this.limitOf(entry.id), hidden: this.kinds.get(entry.id)?.hidden ?? false }));
+  }
+
+  onStart() {
+    // The kinds stay (what an item is is the project's), the count of each goes: a new game starts with nothing, and a kind with a starting count is given it again.
+    this.flow.onSessionReset.on(() => this.clear(), this);
   }
 
   /** Empties it (a new game): what the kinds are is kept, and they are given their starting count again. */

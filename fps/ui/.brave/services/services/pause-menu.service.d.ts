@@ -1,13 +1,31 @@
 import { Signal } from '@brave/core';
-/** What the menu page shows: whether it is open, the three settings the player can change, and whether the game can be closed from here. */
+import type { GameFlow } from './game-flow.service';
+import { GraphicsSettings } from './graphics-settings.service';
+/** The groups of settings a "Restore defaults" button puts back: the tabs of the pause menu and the sections of the main menu's settings (Controls has its own reset, on its screen). */
+export type SettingsSection = 'game' | 'audio' | 'graphics' | 'language';
+/** What the menu page shows: whether it is open, the settings the player can change, and whether the game can be closed from here. */
 export interface IPauseMenuState {
     open: boolean;
     /** How much the mouse turns the view, as a multiple of what the camera was made with (1: as it is). */
     sensitivity: number;
     /** The vertical field of view of the camera, in degrees. */
     fieldOfView: number;
+    /** Mouse (or stick) up looks down. */
+    invertY: boolean;
+    /** The size of the subtitles, as a multiple of the page's own (1: as it is). */
+    subtitleSize: number;
+    /** The window is fullscreen now: read from the engine's `Screen`, so that it follows whatever changed it (Esc, the system, the editor). */
+    fullscreen: boolean;
+    /** The player can choose fullscreen or window here: not in the editor's Play, where the window is the editor's. */
+    canChooseDisplay: boolean;
     /** The master volume, 0 to 1. */
     volume: number;
+    /** The music's volume, 0 to 1: the mixer's `Music` channel, which sits under the master. */
+    musicVolume: number;
+    /** The sound effects' volume, 0 to 1: the mixer's `FX` channel, which sits under the master. */
+    fxVolume: number;
+    /** The voices' volume, 0 to 1: the mixer's `Voice` channel, which sits under the master. */
+    voiceVolume: number;
     /** The player changed the language and the voices of the new one are being loaded: the menu says Loading and keeps Continue off until they are ready, so the game is given back already speaking it. */
     languageBusy: boolean;
     /** The game can be closed from the menu: in the editor's Play (it stops the Play) and in an installed build (the app quits), not in a browser tab, which a page cannot close. */
@@ -31,10 +49,19 @@ export interface IPauseMenuState {
  * Quit ends the game by where it runs, and is offered only where it can (`state.canQuit`): in the editor's Play it stops the Play and leaves fullscreen, as the editor's own Stop does (the editor itself stays open), in an
  * installed build under NW.js the app quits, and in a browser tab there is nothing a page may close, so the page does not show it. The page asks twice before it calls `quit()`, and before the `SaveGame` service's `restart()`.
  *
+ * Invert Y and the field of view go to the same camera as the sensitivity. What the camera was made with is kept the first time it is seen and saved with the game (`onSave()`): a save holds the camera as the player had
+ * made it, and a load that took that for the scene's own multiplied the sensitivity once more at every Continue. The player's choices are put on it, and with no choice it keeps its own.
+ *
+ * Display (fullscreen or window) is the engine's `Screen`: in an installed build the choice is kept and put back at the next start; in a browser tab it is only asked for when the player chooses (the browser wants a
+ * gesture for it, which a start has not); in the editor's Play the window is the editor's and the choice is off (`state.canChooseDisplay`). `restoreDefaults()` forgets the player's choices of one group, so that the
+ * project's own come back: the mix as it is, the camera's own values, the project's graphics and the window it opens in, the language of the system or of the project.
+ *
  * The page takes the mouse and the keyboard only while a menu is open (`UISystem.interactive`): closing one hands the keyboard back to the game, which a button or a slider that was clicked would otherwise keep inside
  * the page (the mouse still reached the game through the page's pointer bridging, the keys did not: the player could aim and shoot but not walk).
  */
 export declare class PauseMenu {
+    flow: GameFlow;
+    graphics: GraphicsSettings;
     state: IPauseMenuState;
     /** The whole state, a new object each time (the Bridge only sends what is not `===` the last). */
     onChange: Signal<IPauseMenuState>;
@@ -43,9 +70,19 @@ export declare class PauseMenu {
     savedSensitivity?: number;
     savedFieldOfView?: number;
     savedVolume?: number;
+    savedMusicVolume?: number;
+    savedFxVolume?: number;
+    savedVoiceVolume?: number;
     savedLanguage?: string;
     savedSubtitles?: boolean;
+    savedInvertY?: boolean;
+    savedSubtitleSize?: number;
+    savedFullscreen?: boolean;
     private baseSensitivity;
+    private baseInvertY;
+    private baseFieldOfView;
+    private defaultFullscreen;
+    private baseGains;
     private armed;
     private pausedByMenu;
     private releaseExpected;
@@ -57,11 +94,16 @@ export declare class PauseMenu {
     private pauseListener?;
     onStart(): void;
     onDestroy(): void;
+    /** What a save keeps of this menu: what the cameras were made with (the settings themselves are the player's, in the Vault). */
+    onSave(): ICameraBases;
+    onRestore(data: ICameraBases): void;
     /** Another menu (the journal) has the screen: this one does not open when the pointer is let go (that is the other menu's doing, not the player's Esc) until the pointer is held again. It stays so for as many events as the browser sends, not for one. A pad's Start does not wait for the pointer (a pad may never hold it): it waits for `otherMenuClosed()`. */
     expectRelease(): void;
     /** The other menu (the journal) gave the screen back. The Start that closed it is still being heard by this menu too, whichever of the two hears it first: it does not open for it (`PAUSE_DEBOUNCE_MS`). */
     otherMenuClosed(): void;
-    /** Opens the menu (and pauses the game, when `pausesGame`). */
+    /** A new game starts, or the game ended and the main menu is back (`GameFlow.onSessionReset`): nothing of the last game is open, held or armed. */
+    reset(): void;
+    /** Opens the menu (and pauses the game, when `pausesGame`). Not while the main menu has the screen: there is no game to pause. */
     open(): void;
     /**
      * Esc closes the menu, gives the game back and takes the pointer again (the player pressed it to come back to the game). Not inside the key: the browser is still handling that Esc as the one that lets go of the
@@ -87,16 +129,36 @@ export declare class PauseMenu {
     setLanguage(code: string): Promise<void>;
     /** The player turned the subtitles on or off: the engine shows or hides them at once and the next start begins the same way. */
     setSubtitles(enabled: boolean): void;
+    setInvertY(invert: boolean): void;
+    /** The size of the subtitles, 0.8 to 1.4 in tenths: the page draws them (and its sample) with it. */
+    setSubtitleSize(size: number): void;
+    /** Fullscreen or window, where the player may choose (`state.canChooseDisplay`). The change is asynchronous: `state.fullscreen` follows the window itself. */
+    setFullscreen(fullscreen: boolean): void;
+    /** Forgets the player's choices of one group of settings: what the project ships comes back, and is what the game has from now on (until the player chooses again). */
+    restoreDefaults(section: SettingsSection): Promise<void>;
     /** Puts the player's settings on the camera of the player that is on, again: a load or a restart builds a new player whose camera has what the scene was saved with. */
     reapply(): void;
     setSensitivity(value: number): void;
     setFieldOfView(degrees: number): void;
     setVolume(value: number): void;
+    setMusicVolume(value: number): void;
+    setFxVolume(value: number): void;
+    setVoiceVolume(value: number): void;
     private close;
     private onPause;
     private openFromPad;
     private onLockChange;
+    private startDisplay;
+    private putFullscreen;
     private apply;
+    private applyVolume;
     private eyes;
     private changed;
 }
+/** The cameras' own values, by component id, as a save keeps them. */
+interface ICameraBases {
+    sensitivity: [string, number][];
+    invertY: [string, boolean][];
+    fieldOfView: [string, number][];
+}
+export {};

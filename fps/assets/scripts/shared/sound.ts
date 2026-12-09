@@ -1,4 +1,14 @@
-import { AudioSource, Entity } from '@brave/core';
+import { AudioMixerSystem, AudioSource, Entity } from '@brave/core';
+
+/** The channels of the project's mixer (`audio-mixer.json`): Master at the root and these under it. A sound goes to the one that is its kind, by choosing it as the Output of its Audio Source (a source that chose none plays through the Master). */
+export const MIXER_MUSIC = 'Music';
+export const MIXER_FX = 'FX';
+export const MIXER_VOICE = 'Voice';
+
+/** The id of the mixer's channel called `name`, or undefined when the project's mixer has none (the source is then left on the Master). It is what an Audio Source made from a script gives its `output`. */
+export function mixerChannelId(name: string): string | undefined {
+  return AudioMixerSystem.mixer.flatten().find(channel => channel.name.toLowerCase() === name.toLowerCase())?.id;
+}
 
 /** The order a holder with several variations plays them in: one after the other as they are in the Hierarchy, or any but the one before. */
 export type SoundOrder = 'sequence' | 'random';

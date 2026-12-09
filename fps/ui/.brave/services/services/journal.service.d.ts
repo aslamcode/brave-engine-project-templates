@@ -1,4 +1,5 @@
 import { Signal } from '@brave/core';
+import type { GameFlow } from './game-flow.service';
 import { Hud } from './hud.service';
 import { Inventory } from './inventory.service';
 import { PauseMenu } from './pause-menu.service';
@@ -59,7 +60,7 @@ export interface IJournalEntryInput {
  * audio log. The pointer is let go while it is open and held again when it closes. The game stands still behind it (`pausesGame`; off, it goes on). The menu has a name that only the game cares about
  * (`title`: Journal here, Datapad or Notebook in another game): a `JournalMenu` in the scene sets it.
  *
- * An audio log plays through the mixer's master and not through an Audio Source, so that it goes on playing while the game is paused.
+ * An audio log is a voice: it plays through the mixer's `Voice` channel (the Master when the project's mixer has none) and not through an Audio Source, so that it goes on playing while the game is paused.
  *
  * ```ts
  * @Inject(Journal) journal!: Journal;
@@ -72,6 +73,7 @@ export declare class Journal {
     hud: Hud;
     inventory: Inventory;
     pauseMenu: PauseMenu;
+    flow: GameFlow;
     /** What the menu is called, on the page and in the messages. */
     title: string;
     /** How long the chip in the corner stays on the screen when something new goes in (0: it is always there). */
@@ -114,6 +116,8 @@ export declare class Journal {
     statusOf(id: string): JournalStatus;
     /** A copy of every entry. */
     list(): IJournalEntry[];
+    /** A new game starts, or the game ended and the main menu is back (`GameFlow.onSessionReset`): what the last game found out is gone, and the menu is shut (without asking for the pointer: the main menu has the screen). */
+    reset(): void;
     /** Opens the menu, on an entry when one is given. Not while the pause menu is open or when the game is not running. */
     open(entryId?: string): void;
     /** Closes it, gives the game back and asks for the pointer again at once (the key of the toggle is a gesture, so the browser gives it), in a build: the editor's Play leaves the pointer free (`PauseMenu.holdPointer()`). The Esc path closes with `false` and asks after the key. `false` leaves the pointer to the player's next click. */

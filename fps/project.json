@@ -40,10 +40,24 @@
     },
     "ignoredLayerPairs": []
   },
+  "playerGraphics": {
+    "options": [
+      "textureQuality",
+      "renderScale",
+      "msaa",
+      "shadows",
+      "globalIllumination",
+      "reflections",
+      "BloomPostProcess",
+      "MotionBlurPostProcess"
+    ]
+  },
   "build": {
     "scene": {
-      "start": "main.scn",
+      "start": "boot.scn",
       "scenes": [
+        "boot.scn",
+        "menu.scn",
         "main.scn"
       ]
     },

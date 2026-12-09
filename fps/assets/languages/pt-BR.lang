@@ -27,7 +27,47 @@
     "hintPause": "{key}, ou clique em qualquer lugar do jogo",
     "hintClick": "Clique em qualquer lugar do jogo para continuar",
     "hintSave": "{key} salvar rápido",
-    "hintLoad": "{key} carregar rápido"
+    "hintLoad": "{key} carregar rápido",
+    "invertY": "Inverter eixo Y",
+    "invertYTip": "Mouse ou analógico para cima olha para baixo.",
+    "on": "Ligado",
+    "off": "Desligado",
+    "display": "Modo de tela",
+    "window": "Janela",
+    "fullscreen": "Tela cheia",
+    "displayEditor": "Definido pelo editor",
+    "subtitleSize": "Tamanho da legenda",
+    "subtitlePreviewSpeaker": "Guarda",
+    "subtitlePreviewText": "Fique perto e vigie a porta.",
+    "restoreDefaults": "Restaurar padrão",
+    "musicVolume": "Volume da música",
+    "fxVolume": "Volume dos efeitos",
+    "voiceVolume": "Volume das vozes",
+    "filter": "Filtrar",
+    "noResults": "Nenhum resultado",
+    "confirmShort": "Confirmar?",
+    "toMainMenu": "Sair para o menu principal",
+    "settings": "Configurações",
+    "masterVolume": "Volume geral",
+    "main": {
+      "licenses": "Licenças",
+      "continue": "Continuar",
+      "newGame": "Novo jogo",
+      "settings": "Configurações",
+      "quit": "Sair",
+      "settingsTitle": "Configurações",
+      "sectionAudio": "Áudio",
+      "sectionGraphics": "Gráficos",
+      "sectionGame": "Jogo",
+      "sectionLanguage": "Idioma",
+      "sectionControls": "Controles",
+      "back": "Voltar",
+      "noSave": "Nenhum jogo salvo",
+      "chooseSave": "Escolha um jogo salvo",
+      "hintKeys": "Setas para mover, Enter para escolher, Esc para voltar",
+      "hintPad": "Direcional para mover, A para escolher, B para voltar",
+      "hintSaves": "Setas para mover, Enter para escolher, segure Enter na lixeira para apagar"
+    }
   },
   "journal": {
     "closeHint": "{journal} ou {pause} para fechar",
@@ -71,7 +111,12 @@
       "slot-1": "Slot 1",
       "slot-2": "Slot 2",
       "slot-3": "Slot 3"
-    }
+    },
+    "campaign": "Campanha {number}",
+    "earlierCampaign": "Campanha anterior",
+    "holdToDelete": "Segure para apagar",
+    "deleted": "Save apagado ({slot})",
+    "deleteFailed": "Não foi possível apagar o save"
   },
   "gear": {
     "none": "Sem {item}",
@@ -322,5 +367,45 @@
         "text": "Certo. Fique atento por aí e vigie os geradores."
       }
     ]
+  },
+  "playerGraphics": {
+    "textureQuality": "Qualidade das texturas",
+    "renderScale": "Escala de renderização",
+    "msaa": "MSAA",
+    "shadows": "Sombras",
+    "globalIllumination": "Iluminação global",
+    "reflections": "Reflexos",
+    "bloom": "Bloom",
+    "motionBlur": "Desfoque de movimento",
+    "value": {
+      "off": "Desligado",
+      "on": "Ligado",
+      "low": "Baixa",
+      "medium": "Média",
+      "high": "Alta",
+      "veryLow": "Muito baixa",
+      "project": "Padrão"
+    },
+    "tip": {
+      "msaa": "Suaviza as bordas serrilhadas, com custo de desempenho.",
+      "shadows": "Sombras mais baixas são mais rápidas. Desligado tira todas as sombras.",
+      "globalIllumination": "Luz que rebate nas superfícies e ilumina as sombras. Desligar é o maior ganho de velocidade.",
+      "reflections": "Superfícies brilhantes refletem o que está em volta.",
+      "bloom": "Um brilho suave em volta das luzes fortes.",
+      "motionBlur": "Borra a imagem quando a câmera se move rápido."
+    }
+  },
+  "credits": {
+    "title": "Créditos",
+    "team": "Equipe",
+    "engine": "Engine",
+    "thirdParty": "Material de terceiros",
+    "modified": "modificado"
+  },
+  "flow": {
+    "pressAnyKey": "Pressione qualquer tecla",
+    "loading": "Carregando…",
+    "cannotStart": "Não foi possível iniciar o jogo",
+    "cannotLoad": "Não foi possível carregar o jogo salvo"
   }
 }

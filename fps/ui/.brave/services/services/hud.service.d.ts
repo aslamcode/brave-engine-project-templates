@@ -1,4 +1,5 @@
 import { Signal } from '@brave/core';
+import type { GameFlow } from './game-flow.service';
 /** What the HUD (the web page in `ui/`) shows. Everything in the game that wants something on the screen says it here; the page only reads. */
 export interface IHudState {
     /** The line under the crosshair: what `interact` does on what the player looks at, or empty. */
@@ -73,6 +74,7 @@ export interface IHudMarker {
     at?: number;
 }
 export declare class Hud {
+    flow: GameFlow;
     state: IHudState;
     /** The whole state, a new object each time (the Bridge only sends what is not `===` the last). */
     onChange: Signal<IHudState>;
@@ -92,6 +94,9 @@ export declare class Hud {
     private noticeSeq;
     private markersKey;
     private markersStill;
+    onStart(): void;
+    /** A new game starts, or the game ended and the main menu is back (`GameFlow.onSessionReset`): what the last game showed is gone. How long a notice stays (`itemsSeconds`) is the scene's setting and is kept. */
+    reset(): void;
     setPrompt(text: string): void;
     /** The caption of what the player looks at, over the prompt. */
     setCaption(title: string, body: string): void;

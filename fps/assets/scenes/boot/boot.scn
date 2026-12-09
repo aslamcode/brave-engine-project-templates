@@ -1,0 +1,192 @@
+{
+  "$ref": "ref_0",
+  "children": [
+    {
+      "$ref": "ref_1",
+      "$type": "Entity",
+      "name": "Menu Music",
+      "layer": 0,
+      "_active": true,
+      "_activeInHierarchy": true,
+      "_awaked": false,
+      "_started": false,
+      "children": [],
+      "components": [
+        {
+          "$ref": "ref_2",
+          "$type": "Transform",
+          "_active": true,
+          "_activeInHierarchy": true,
+          "_awaked": false,
+          "_started": false,
+          "id": "5fba1e81-ca0e-4399-9064-7d719e739b8d",
+          "hasChangesForNormalMatrix": true,
+          "_position": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "$ref": "ref_3",
+            "$type": "Vector3"
+          },
+          "_rotation": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "$ref": "ref_4",
+            "$type": "Vector3"
+          },
+          "_rotationQ": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "$ref": "ref_5",
+            "$type": "Quaternion"
+          },
+          "_scale": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "$ref": "ref_6",
+            "$type": "Vector3"
+          },
+          "entity": {
+            "$circular": "ref_1"
+          }
+        },
+        {
+          "$ref": "ref_7",
+          "$type": "AudioSource",
+          "_active": true,
+          "_activeInHierarchy": true,
+          "_awaked": false,
+          "_started": false,
+          "id": "aa31a14f-ccf4-448f-a990-23476fc55911",
+          "hasTransformChanges": false,
+          "_src": "",
+          "_gain": 0.5,
+          "_output": "8b2d4f70-6a1c-4d93-b5e8-0c7f3a9d1e22",
+          "_loop": true,
+          "_autoPlay": false,
+          "_muted": false,
+          "_speed": 1,
+          "_bypassTimeScale": true,
+          "_bypassAudioVolumes": false,
+          "_trackTime": 0,
+          "_pooling": false,
+          "_poolMinSize": 2,
+          "_showSubtitles": false,
+          "_spatial": false,
+          "_stereoPan": 0,
+          "_rolloffMode": "inverse",
+          "_minDistance": 2,
+          "_maxDistance": 40,
+          "_rolloffFactor": 1.5,
+          "_coneInnerAngle": 60,
+          "_coneOuterAngle": 90,
+          "_coneOuterGain": 0.3,
+          "entity": {
+            "$circular": "ref_1"
+          },
+          "_refDistance": 1,
+          "$open": true
+        }
+      ],
+      "materials": [],
+      "id": "30b9e939-2b1f-4986-94ea-219ee75bb06a",
+      "_transform": {
+        "$circular": "ref_2"
+      },
+      "static": false
+    },
+    {
+      "$ref": "ref_9",
+      "$type": "Entity",
+      "name": "Game Flow",
+      "layer": 0,
+      "_active": true,
+      "_activeInHierarchy": true,
+      "_awaked": false,
+      "_started": false,
+      "children": [],
+      "components": [
+        {
+          "$ref": "ref_10",
+          "$type": "Transform",
+          "_active": true,
+          "_activeInHierarchy": true,
+          "_awaked": false,
+          "_started": false,
+          "id": "466029e4-38ba-47da-af26-8a0498167d31",
+          "hasChangesForNormalMatrix": true,
+          "_position": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "$ref": "ref_11",
+            "$type": "Vector3"
+          },
+          "_rotation": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "$ref": "ref_12",
+            "$type": "Vector3"
+          },
+          "_rotationQ": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "$ref": "ref_13",
+            "$type": "Quaternion"
+          },
+          "_scale": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "$ref": "ref_14",
+            "$type": "Vector3"
+          },
+          "entity": {
+            "$circular": "ref_9"
+          }
+        },
+        {
+          "$ref": "ref_15",
+          "$type": "92e65a41-cb51-457c-ade1-caf02e75a3ca",
+          "_active": true,
+          "_activeInHierarchy": true,
+          "_awaked": false,
+          "_started": false,
+          "id": "2904aba7-3f21-4085-b957-bc5418ba266e",
+          "title": "Your Game",
+          "menuScene": "menu.scn",
+          "firstLevel": "main.scn",
+          "blackSeconds": 0.8,
+          "logoSeconds": 3,
+          "moveSound": "79f95675-ff3c-4c69-8bef-cf30f5297f3c",
+          "confirmSound": "5580df7a-03c8-47fb-b2d2-eac5515dfeda",
+          "backSound": "4d0115c2-048a-449e-a739-1e19b4db891d",
+          "sliderSound": "0d5998b8-2500-451b-a752-ebe73c53029d",
+          "errorSound": "52685406-2c0e-4b06-b4bd-f7ae01cee1a9",
+          "entity": {
+            "$circular": "ref_9"
+          },
+          "menuMusic": {
+            "$circular": "ref_7"
+          }
+        }
+      ],
+      "materials": [],
+      "id": "5e012051-09ce-46d7-9163-a53c61c6347d",
+      "_transform": {
+        "$circular": "ref_10"
+      },
+      "scene": {
+        "$circular": "ref_8"
+      },
+      "static": false
+    }
+  ]
+}

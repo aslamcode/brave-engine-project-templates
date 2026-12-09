@@ -1,0 +1,115 @@
+{
+  "$ref": "ref_0",
+  "children": [
+    {
+      "$ref": "ref_1",
+      "$type": "Entity",
+      "name": "Menu Camera",
+      "layer": 0,
+      "_active": true,
+      "_activeInHierarchy": true,
+      "_awaked": false,
+      "_started": false,
+      "children": [],
+      "components": [
+        {
+          "$ref": "ref_6",
+          "$type": "Transform",
+          "_active": true,
+          "_activeInHierarchy": true,
+          "_awaked": false,
+          "_started": false,
+          "id": "b0f47d37-5562-4398-ab51-04129cbba0ae",
+          "entity": {
+            "$circular": "ref_1"
+          },
+          "hasChangesForNormalMatrix": true,
+          "_position": {
+            "0": 0,
+            "1": 0,
+            "2": 10,
+            "$ref": "ref_2",
+            "$type": "Vector3"
+          },
+          "_rotation": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "$ref": "ref_3",
+            "$type": "Vector3"
+          },
+          "_rotationQ": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "$ref": "ref_4",
+            "$type": "Quaternion"
+          },
+          "_scale": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "$ref": "ref_5",
+            "$type": "Vector3"
+          }
+        },
+        {
+          "$ref": "ref_8",
+          "$type": "Camera",
+          "_active": true,
+          "_activeInHierarchy": true,
+          "_awaked": false,
+          "_started": false,
+          "id": "74078f39-773c-4f0f-baf0-de0a9d40c1b0",
+          "entity": {
+            "$circular": "ref_1"
+          },
+          "_backgroundColor": {
+            "0": 0.055,
+            "1": 0.063,
+            "2": 0.078,
+            "3": 1,
+            "$ref": "ref_7",
+            "$type": "RgbaColor"
+          },
+          "_projection": 1,
+          "_fieldOfView": 60,
+          "_orthographicSize": 5.4,
+          "_zNear": 0.1,
+          "_zFar": 100,
+          "_hasChanges": true,
+          "_mainCamera": true,
+          "_postProcessStackId": "none",
+          "_layers": [
+            0
+          ],
+          "_order": 0,
+          "_cameraType": 0,
+          "_background": 1,
+          "_mergeDepth": false
+        },
+        {
+          "$ref": "ref_9",
+          "$type": "AudioListener",
+          "_active": true,
+          "_activeInHierarchy": true,
+          "_awaked": false,
+          "_started": false,
+          "id": "4937c656-de5b-4eb6-a9a7-26eccd616149",
+          "entity": {
+            "$circular": "ref_1"
+          },
+          "hasChanges": false,
+          "wasActiveListener": false
+        }
+      ],
+      "materials": [],
+      "id": "6f6d7be6-b29d-47de-8592-17764527cbe2",
+      "_transform": {
+        "$circular": "ref_6"
+      },
+      "static": false
+    }
+  ]
+}

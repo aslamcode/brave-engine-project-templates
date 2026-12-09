@@ -27,7 +27,47 @@
     "hintPause": "{key}, or click anywhere on the game",
     "hintClick": "Click anywhere on the game to resume",
     "hintSave": "{key} quick save",
-    "hintLoad": "{key} quick load"
+    "hintLoad": "{key} quick load",
+    "invertY": "Invert Y Axis",
+    "invertYTip": "Mouse or stick up looks down.",
+    "on": "On",
+    "off": "Off",
+    "display": "Display Mode",
+    "window": "Window",
+    "fullscreen": "Fullscreen",
+    "displayEditor": "Set by the editor",
+    "subtitleSize": "Subtitle Size",
+    "subtitlePreviewSpeaker": "Guard",
+    "subtitlePreviewText": "Stay close, and watch the door.",
+    "restoreDefaults": "Restore defaults",
+    "musicVolume": "Music Volume",
+    "fxVolume": "Effects Volume",
+    "voiceVolume": "Voice Volume",
+    "filter": "Filter",
+    "noResults": "No results",
+    "confirmShort": "Confirm?",
+    "toMainMenu": "Quit to main menu",
+    "settings": "Settings",
+    "masterVolume": "Master Volume",
+    "main": {
+      "licenses": "Licences",
+      "continue": "Continue",
+      "newGame": "New Game",
+      "settings": "Settings",
+      "quit": "Quit",
+      "settingsTitle": "Settings",
+      "sectionAudio": "Audio",
+      "sectionGraphics": "Graphics",
+      "sectionGame": "Game",
+      "sectionLanguage": "Language",
+      "sectionControls": "Controls",
+      "back": "Back",
+      "noSave": "No save yet",
+      "chooseSave": "Choose a save",
+      "hintKeys": "Arrows to move, Enter to choose, Esc to go back",
+      "hintPad": "D-pad to move, A to choose, B to go back",
+      "hintSaves": "Arrows to move, Enter to choose, hold Enter on the bin to delete"
+    }
   },
   "journal": {
     "closeHint": "{journal} or {pause} to close",
@@ -71,7 +111,12 @@
       "slot-1": "Slot 1",
       "slot-2": "Slot 2",
       "slot-3": "Slot 3"
-    }
+    },
+    "campaign": "Campaign {number}",
+    "earlierCampaign": "Earlier campaign",
+    "holdToDelete": "Hold to delete",
+    "deleted": "Save deleted ({slot})",
+    "deleteFailed": "The save could not be deleted"
   },
   "gear": {
     "none": "No {item}s",
@@ -302,5 +347,45 @@
         "text": "Roger. Stay sharp out there, and watch the generators."
       }
     ]
+  },
+  "playerGraphics": {
+    "textureQuality": "Texture Quality",
+    "renderScale": "Render Scale",
+    "msaa": "MSAA",
+    "shadows": "Shadows",
+    "globalIllumination": "Global Illumination",
+    "reflections": "Reflections",
+    "bloom": "Bloom",
+    "motionBlur": "Motion Blur",
+    "value": {
+      "off": "Off",
+      "on": "On",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "veryLow": "Very Low",
+      "project": "Default"
+    },
+    "tip": {
+      "msaa": "Smooths jagged edges, at a cost in speed.",
+      "shadows": "Lower shadows are faster. Off takes every shadow away.",
+      "globalIllumination": "Light that bounces off surfaces and lights the shadows. Turning it off is the biggest speed-up.",
+      "reflections": "Shiny surfaces reflect what is around them.",
+      "bloom": "A soft glow around bright lights.",
+      "motionBlur": "Blurs the picture when the camera moves fast."
+    }
+  },
+  "credits": {
+    "title": "Credits",
+    "team": "Team",
+    "engine": "Engine",
+    "thirdParty": "Third-party material",
+    "modified": "modified"
+  },
+  "flow": {
+    "pressAnyKey": "Press any key",
+    "loading": "Loading…",
+    "cannotStart": "The game could not be started",
+    "cannotLoad": "The save could not be loaded"
   }
 }
