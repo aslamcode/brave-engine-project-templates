@@ -63,7 +63,8 @@
     },
     "screen": {
       "defaultMode": "fullscreen"
-    }
+    },
+    "braveIntro": "animated"
   },
   "navigation": {
     "threading": "worker",
