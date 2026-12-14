@@ -1,4 +1,4 @@
-import { AudioSource, ScriptComponent, Signal } from '@brave/core';
+import { AudioSource, ScriptComponent, Signal, Vector3 } from '@brave/core';
 import type { Interactor } from './interactor';
 import type { IAimBox } from '../shared/aim-box';
 /** What a thing says about itself when the player looks at it: a title and a text under it. Both may hold `{{ key }}` (an entry of the language files), so the HUD shows them in the player's language. */
@@ -59,6 +59,11 @@ export declare class Interactable extends ScriptComponent {
      * It works as `Aim Radius` does: only when nothing else is under the crosshair, and not through a wall. None (the default): only its collider and its `Aim Radius` count.
      */
     get aimBox(): IAimBox | undefined;
+    /**
+     * The centre of it as it is now, for a thing made of several pieces whose middle is not the middle of the biggest piece it is drawn with (a double door: between its two leaves). It is where the marker is tied and
+     * where the aim measures it from, a box (`aimBox`) saying the same wins, and it must be a new point each time (the marker adds `Marker Height` to it). None (the default): the centre of its biggest drawing, else its origin.
+     */
+    get aimCenter(): Vector3 | undefined;
     /** Whether it gets the small mark while it is near and not looked at. A thing with nothing to find (a door that is open) says no; when it is looked at it has its box all the same. */
     get marked(): boolean;
     /** Whether the player may use it now: when not, nothing is shown and `interact` does nothing. (A locked door IS usable: `interact` on it is how the player finds out.) */

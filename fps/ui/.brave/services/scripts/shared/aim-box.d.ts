@@ -18,6 +18,8 @@ export interface IBoxCrossing {
 export declare function aimBoxOf(renderer: MeshRenderer): IAimBox | undefined;
 /** The same box moved by `(x, y, z)`. */
 export declare function shiftBox(box: IAimBox, x: number, y: number, z: number): IAimBox;
+/** The smallest box turned as `a` is that holds both `a` and `b` (the doorway of a pair of sliding leaves is where the two of them shut). */
+export declare function joinBoxes(a: IAimBox, b: IAimBox): IAimBox;
 /** The same box, every side `margin` metres further out. */
 export declare function growBox(box: IAimBox, margin: number): IAimBox;
 /**

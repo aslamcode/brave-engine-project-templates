@@ -87,7 +87,7 @@ export declare class SaveGame {
     onDestroy(): void;
     /** What a save keeps of this service: the campaign it is part of. */
     onSave(): {
-        campaign: ICampaign | undefined;
+        campaign: ICampaign;
     };
     onRestore(data: {
         campaign?: ICampaign;

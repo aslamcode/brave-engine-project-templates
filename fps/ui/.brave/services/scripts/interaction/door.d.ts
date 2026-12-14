@@ -25,6 +25,11 @@ export type DoorSides = 'fixed' | 'both' | 'front';
  * The leaf's origin is the hinge, so the panel hangs off it (a child, a half-width to the side). The pose the leaf has in the scene is its CLOSED pose; `Starts Open` puts it open when the game
  * starts. With no `Leaf` set, the moving part is this entity itself.
  *
+ * A double door is this same script with a `Second Leaf`: the other half of the pair, with its own origin at its own hinge (or the place it starts to slide from). It is moved by the same `progress`, so the two
+ * open, close and turn back together by construction, and it is MIRRORED: a hinged leaf turns the opposite way (two leaves hinged on opposite edges swing the same way, away from the player or towards
+ * them), a sliding one slides the opposite way (the two part). One script is one prompt, one lock, one key, one set of sounds and one state for the Director: looking at either leaf and pressing E moves
+ * both. `Axis` is in the space of the parent of the leaves, so give both the same parent. `Opens From` is told from the first leaf: the plane of the door is the same for the two.
+ *
  * A sliding door is used through its doorway: the leaf slides out of sight, so the aim counts where it shuts (`aimBox`), and E shuts it from anywhere in the doorway, not only at the edge that is left. While it is
  * open it has no small mark either (nothing is there to find); looking through the doorway at it brings the prompt. The leaf must have a collider that is on, or there is nothing to look at.
  *
@@ -52,6 +57,7 @@ export declare class Door extends Interactable {
     duration: number;
     easing: DoorEasing;
     leaf?: IEntity;
+    secondLeaf?: IEntity;
     startsOpen: boolean;
     locked: boolean;
     keyItemId: string;
@@ -97,6 +103,8 @@ export declare class Door extends Interactable {
     private wantsOpen;
     private closedPosition?;
     private closedRotation?;
+    private secondClosedPosition?;
+    private secondClosedRotation?;
     private hinge?;
     private normal?;
     private swing;
@@ -113,6 +121,7 @@ export declare class Door extends Interactable {
     get currentPrompt(): string;
     promptFor(interactor: Interactor): string;
     get aimBox(): IAimBox | undefined;
+    get aimCenter(): Vector3 | undefined;
     get marked(): boolean;
     protected onUse(interactor: Interactor): void;
     /** It is open, or on its way to be: what the prompt and a Director's condition go by. */
@@ -126,10 +135,13 @@ export declare class Door extends Interactable {
     private get mover();
     private arrived;
     private capture;
+    private poseOf;
+    private shutBoxOf;
     private measureSides;
     private sideOf;
     private refusedFrom;
     private chooseSwing;
     private place;
+    private placeLeaf;
     private eased;
 }
