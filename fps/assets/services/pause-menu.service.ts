@@ -52,8 +52,8 @@ const PAUSE_DEBOUNCE_MS = 200;
  * Esc is the default of the `pause` action (the pad's Start too): the player can give it another key in the page's Controls screen, and the menu then opens and closes by that one (the browser's own Esc still lets go of the pointer, which opens it).
  * A pad never holds the pointer, so nothing is let go for the menu to hear of: its Start opens the menu by itself (`openFromPad()`), once the game runs and no other menu has the screen.
  * A rebinding that waits for a key silences the actions, so the Esc that cancels it does not close the menu; and one still waiting when the menu closes is ended with it (`close()`).
- * That hand-back is for a build (`holdPointer()`). In the editor's Play closing the menu leaves the pointer free (a screenshot, a look at the editor, with the game running and no menu): the next click on the game holds it.
- * In the editor's Play (a window) Shift+Esc is the developer asking for the mouse, not the player pausing: the menu does not open and the game goes on (`Cursor.releasedForEditor`).
+ * The editor's Play hands the pointer back too (`holdPointer()`), as a build does; only not while the editor's own camera shows the view.
+ * In the editor's Play Cmd (the Windows key) is the developer asking for the mouse, not the player pausing: the menu does not open and the game goes on (`Cursor.releasedForEditor`).
  *
  * The settings are what a player chooses, so they are the game's own, kept in the Vault (`@Store`, under `settings.`) and applied when the game starts and at every change: the language (the engine's `Translate`: what
  * the player chose, else the one their system asks for when the game has it, else the project's default), the subtitles (the engine's `Subtitles`: on unless the player turned them off), the sensitivity and the field of view
@@ -223,12 +223,11 @@ export class PauseMenu {
   }
 
   /**
-   * A menu (this one, the journal) has closed: the pointer goes back to the game, in a build only. In the editor's Play the pointer stays free, so that the developer can take a screenshot, use the editor or look at
-   * something with the game running and no menu in front: the next click on the game holds it (`Cursor.autoLockOnClick`) and Esc with it free opens the menu again. `afterEscape` is for a close made by the Esc key,
-   * which the browser does not count as a gesture and is still handling: the pointer is asked for after it (`Cursor.lockAfterEscape()`).
+   * A menu (this one, the journal) has closed: the pointer goes back to the game, so that the next move of the mouse looks around with no click. `afterEscape` is for a close made by the Esc key, which the browser
+   * does not count as a gesture and is still handling: the pointer is asked for after it (`Cursor.lockAfterEscape()`). Nothing while the editor's own camera shows the view: the pointer is the editor's then.
    */
   holdPointer(afterEscape = false): void {
-    if (!Project.compiled) return;
+    if (BraveEngine.priorityCamera) return;
     void (afterEscape ? Cursor.lockAfterEscape() : Cursor.lock());
   }
 
@@ -389,7 +388,7 @@ export class PauseMenu {
 
   // The `pause` action. With the browser keeping Esc the menu opens by the pointer being let go (`onLockChange`), and this only closes it. With the pointer still held when the control arrives (the game keeping Esc
   // in fullscreen, a pad's Start, a key the player gave to Pause) opening the menu is the game's to do: it lets go of the pointer itself. And a game that runs with the pointer free (the browser would not give it
-  // back after a menu) opens the menu as well: there is no lock for the browser to let go of, so the key reaches the page. Not while the editor has the mouse (a Shift+Esc in the editor's Play: an Esc typed into a
+  // back after a menu) opens the menu as well: there is no lock for the browser to let go of, so the key reaches the page. Not while the editor has the mouse (a Cmd in the editor's Play: an Esc typed into a
   // field of the editor is not the player pausing). A pad never held the pointer, so it was never "armed" and nothing is let go for it: its press opens the menu on its own (`openFromPad()`).
   private onPause(device: InputDeviceEnum): void {
     // The main menu and the intro have the Esc and the Start of the pad (a step back there): this menu is the game's.
@@ -434,7 +433,7 @@ export class PauseMenu {
 
   // The pointer taken away by the player, after it was held, opens the menu; held again, it closes it. Not while the editor's own camera shows the view (a Play looked at through it): the pointer is the editor's then (it
   // takes it to fly the camera), and a lock that is not the game's is not the player coming back to it (it closed the menu and set the paused game going). Nor when the developer let go of it to use the editor
-  // (`Cursor.releasedForEditor`, a Shift+Esc in the editor's Play): the game goes on, with no menu in front, until a click on it holds the pointer again.
+  // (`Cursor.releasedForEditor`, a Cmd in the editor's Play): the game goes on, with no menu in front, until a click on it holds the pointer again.
   private onLockChange(): void {
     if (BraveEngine.priorityCamera || !this.flow.isPlaying()) return;
 

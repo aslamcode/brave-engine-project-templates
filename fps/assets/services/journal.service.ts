@@ -254,7 +254,7 @@ export class Journal {
     this.changed();
   }
 
-  /** Closes it, gives the game back and asks for the pointer again at once (the key of the toggle is a gesture, so the browser gives it), in a build: the editor's Play leaves the pointer free (`PauseMenu.holdPointer()`). The Esc path closes with `false` and asks after the key. `false` leaves the pointer to the player's next click. */
+  /** Closes it, gives the game back and asks for the pointer again at once (the key of the toggle is a gesture, so the browser gives it) (`PauseMenu.holdPointer()`). The Esc path closes with `false` and asks after the key. `false` leaves the pointer to the player's next click. */
   close(lockPointer = true): void {
     if (!this.isOpen) return;
 
