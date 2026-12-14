@@ -441,6 +441,15 @@ function renderSubtitles(lines) {
 }
 S.onChange.on(renderSubtitles);
 S.ready.then(function () { renderSubtitles(S.lines); });
+
+// The stamina's bar shares the middle of the bottom of the screen with the subtitles. It keeps its place, and goes up only while the lines reach it (hud.css reads `--subtitles-reach`: how high from the bottom of
+// the window the lines are, 0 with none).
+function measureSubtitles() {
+  var reach = subtitlesEl.offsetHeight ? Math.round(window.innerHeight - subtitlesEl.getBoundingClientRect().top) : 0;
+  document.documentElement.style.setProperty('--subtitles-reach', reach + 'px');
+}
+new ResizeObserver(measureSubtitles).observe(subtitlesEl);
+window.addEventListener('resize', measureSubtitles);
 // The choice is the `PauseMenu` service's to keep and to apply to the engine; the page hears of it through `Subtitles` like everyone else.
 subtitlesToggle.addEventListener('change', function () { pause.setSubtitles(subtitlesToggle.checked); });
 
